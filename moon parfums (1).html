@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moon Parfums | Luxury Celestial Fragrances</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --silver: #e2e8f0;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- BACKGROUND STARS --- */
+        #starfield {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2; pointer-events: none;
+            background: radial-gradient(circle at center, #0a0a2a 0%, #000 100%);
+        }
+        .star {
+            position: absolute; background: white; border-radius: 50%;
+            opacity: 0; animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.2); }
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; padding: 20px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: 0.4s;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+        .logo { font-family: 'Playfair Display'; font-size: 1.5rem; letter-spacing: 4px; text-transform: uppercase; color: #fff; text-decoration: none; }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { color: var(--silver); text-decoration: none; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; }
+        .nav-links a:hover { color: #fff; text-shadow: 0 0 10px #fff; }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            position: relative;
+        }
+        .moon {
+            position: absolute; width: 300px; height: 300px;
+            background: radial-gradient(circle at 30% 30%, #fff 0%, #aaa 20%, #111 100%);
+            border-radius: 50%; z-index: -1;
+            box-shadow: 0 0 50px rgba(255,255,255,0.2), inset -10px -10px 40px #000;
+            animation: pulse 6s infinite ease-in-out;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .hero h1 { font-family: 'Playfair Display'; font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: 10px; margin-bottom: 10px; }
+        .hero p { max-width: 600px; color: var(--silver); font-weight: 200; margin-bottom: 30px; }
+
+        /* --- COLLECTIONS --- */
+        section { padding: 100px 8%; }
+        .section-title { text-align: center; font-family: 'Playfair Display'; font-size: 2.5rem; margin-bottom: 60px; letter-spacing: 5px; text-transform: uppercase; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+        .card {
+            background: var(--glass); border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px 20px; border-radius: 20px; text-align: center; transition: 0.4s;
+        }
+        .card:hover { transform: translateY(-10px); border-color: #fff; }
+        .card img { width: 100%; height: 250px; object-fit: contain; margin-bottom: 20px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); animation: float 4s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        
+        .buy-btn {
+            display: inline-block; padding: 12px 30px; border: 1px solid #fff;
+            color: #fff; text-decoration: none; border-radius: 50px; font-size: 0.8rem;
+            text-transform: uppercase; letter-spacing: 2px; transition: 0.3s;
+        }
+        .buy-btn:hover { background: #fff; color: #000; box-shadow: 0 0 20px #fff; }
+
+        /* --- REEL VIDEO (9:16 FORMAT) --- */
+        .video-reel {
+            width: 100%; max-width: 320px; aspect-ratio: 9 / 16;
+            margin: 40px auto; border-radius: 30px; border: 5px solid #1a1a1a;
+            overflow: hidden; background: #111; box-shadow: 0 0 40px rgba(255,255,255,0.1);
+        }
+        .video-reel video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- FIND US --- */
+        .map-box { text-align: center; padding: 60px 0; }
+        .map-link { font-family: 'Playfair Display'; font-size: 1.5rem; color: #fff; text-decoration: underline; }
+
+        /* --- FOOTER --- */
+        footer { padding: 60px 8%; background: #000; text-align: center; border-top: 1px solid var(--glass); }
+        .socials { display: flex; justify-content: center; gap: 30px; margin: 20px 0; }
+        .socials a { color: #fff; font-size: 1.5rem; transition: 0.3s; }
+        .socials a:hover { transform: scale(1.2); }
+
+        @media (max-width: 768px) { .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <div id="starfield"></div>
+
+    <nav>
+        <a href="#" class="logo">Moon Parfums</a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#womens">Women</a>
+            <a href="#mens">Men</a>
+            <a href="#about">About Us</a>
+        </div>
+    </nav>
+
+    <!-- Home -->
+    <section class="hero" id="home">
+        <div class="moon"></div>
+        <h1>MOON PARFUMS</h1>
+        <p>Refining the Essence of Elegance. Discover our high-quality , long-lasting fragrances that leave a lasting impression </p>
+        <a href="#womens" class="buy-btn" style="background: white; color: black;">Explore Now</a>
+    </section>
+
+    <!-- Women's Collection -->
+    <section id="womens">
+        <h2 class="section-title">Women's Collection</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="C:\Users\Admin\Pictures\marshamallow.jpeg" alt="Kayali">
+                <h3>Kayali Marshmallow</h3>
+                <a href="https://wa.me/212645072507?text=I%20want%20to%20buy%20Kayali%20Marshmallow" class="buy-btn">Buy Now</a>
+            </div>
+            <div class="card">
+                <img src="C:\Users\Admin\Pictures\black opium.jpeg" alt="Black Opium">
+                <h3>Black Opium</h3>
+                <a href="https://wa.me/212645072507?text=I%20want%20to%20buy%20Black%20Opium" class="buy-btn">Buy Now</a>
+            </div>
+            <div class="card">
+                <img src="C:\Users\Admin\Pictures\MISSDIOR chérie.jpg" alt="Miss Dior">
+                <h3>Miss Dior Chérie</h3>
+                <a href="https://wa.me/212645072507?text=I%20want%20to%20buy%20Miss%20Dior%20Cherie" class="buy-btn">Buy Now</a>
+            </div>   
+     <div class="grid">
+            <div class="card">
+                <img src="C:\Users\Admin\Pictures\hypnotic poison.jpeg" alt="Kayali">
+                <h3>hypnotic poison</h3>
+                <a href="https://wa.me/212645072507?text=I%20want%20to%20buy%20hypnotic%20poison" class="buy-btn">Buy Now</a>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Men's Collection -->
+    <section id="mens">
+        <h2 class="section-title">Men's Collection</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="C:\Users\Admin\Pictures\blue de chanel.jpg" alt="Blue Chanel">
+                <h3>Bleu de Chanel</h3>
+                <a href="https://wa.me/212645072507?text=I%20want%20to%20buy%20Bleu%20de%20Chanel" class="buy-btn">Buy Now</a>
+            </div>
+            <div class="card">
+                <img src="C:\Users\Admin\Pictures\ultra male.jpg" alt="One Million">
+                <h3>Ultra male</h3>
+                <a href="https://wa.me/212645072507?text=I%20want%20to%20buy%20ultra%20male" class="buy-btn">Buy Now</a>
+            </div>
+            <div class="card">
+                <img src="C:\Users\Admin\Pictures\lacoste-Blanc.jpg" alt="Lacoste">
+                <h3>Lacoste Blanc</h3>
+                <a href="https://wa.me/212645072507?text=I%20want%20to%20buy%20Lacoste%20Blanc" class="buy-btn">Buy Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us / Reel -->
+    <section id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="video-reel">
+            <!-- This is a stable luxury stock video. To use yours, download it and name it 'my-video' -->
+            <video autoplay muted loop playsinline>
+                <source src="C:\Users\Admin\Downloads\my-video.mp4.mp4" type="video/mp4"> 
+            </video>
+            <video autoplay muted loop playsinline>
+                <source src="C:\Users\Admin\Downloads\my-video.mp4 (2).mp4" type="video/mp4"> 
+            </video>
+        </div>
+        <div class="map-box">
+            <a href="https://maps.app.goo.gl/NnPR8Sw6Wcw7jQTy6" target="_blank" class="map-link"> Find Us on Google Maps</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2 class="logo">Moon Parfums</h2>
+        <p>Contact: 0645072507</p>
+        <div class="socials">
+            <a href="https://www.instagram.com/parfums_moon" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/212645072507"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p style="opacity: 0.3; font-size: 0.7rem; margin-top: 30px;">Made by Marwan Najih </p>
+    </footer>
+
+    <script>
+        // Stars generator
+        const field = document.getElementById('starfield');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            const size = Math.random() * 2 + 'px';
+            star.style.width = size; star.style.height = size;
+            star.style.setProperty('--duration', 2 + Math.random() * 3 + 's');
+            field.appendChild(star);
+        }
+    </script>
+</body>
+</html>
